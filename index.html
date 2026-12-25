@@ -92,15 +92,6 @@ body{font-family:Arial,Helvetica,sans-serif;color:var(--light);background:#170e2
   window.SetFilesNeeded=function(v){stopDemo();needed=count(v);render();};
   window.DownloadingFile=function(v){stopDemo();el("file").textContent=String(v||"");el("status").textContent="Загрузка ресурсов…";};
   window.SetStatusChanged=function(v){stopDemo();el("status").textContent=String(v||"Подключение…");};
-  // Local preview only. No simulated progress in actual server connections.
-  if(location.protocol==="file:" || /(?:^|[?&])demo=1(?:&|$)/.test(location.search)){
-    el("live").textContent="Предпросмотр";
-    details("Добро пожаловать в zLlcity","gm_construct",32,"sandbox");
-    total=100;needed=100;render();
-    el("status").textContent="Демонстрация загрузки";
-    el("file").textContent="Предпросмотр · реальные данные появятся в игре";
-    demoTimer=setInterval(function(){needed=Math.max(0,needed-1);render();if(needed===0){clearInterval(demoTimer);demoTimer=null;el("status").textContent="Демонстрация завершена";}},180);
-  }
 })();
 </script>
 </body>
